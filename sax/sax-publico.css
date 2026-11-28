@@ -1,6 +1,4 @@
 /* Sustenido Music — páginas públicas do sax alto (complementa assets/css/site2.css) */
-.foto-placeholder{width:100%;max-width:420px;aspect-ratio:4/5;justify-self:center;border:3px dashed var(--gold);border-radius:18px;background:repeating-linear-gradient(135deg,#ffffff10 0 12px,#ffffff06 12px 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;color:#dfe3ee}
-.foto-placeholder span{font-size:2.6rem}.foto-placeholder b{color:var(--gold2);letter-spacing:.08em}.foto-placeholder small{font-size:.85rem;max-width:240px}
 .hero.slim{padding:22px 0 26px}.hero .lnk{color:var(--gold2);display:block;margin-top:8px}
 .pacote{margin:14px auto 4px;max-width:420px;background:#ffffff14;border:1px solid var(--gold);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
 .pacote b{display:block;font-size:1rem!important;color:var(--gold2)}.pacote a{color:var(--gold2)}
