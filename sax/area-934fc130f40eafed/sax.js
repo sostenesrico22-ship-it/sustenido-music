@@ -284,9 +284,14 @@
     host.appendChild(box);
     var body = box.querySelector('.g-body');
     function bar() {
-      box.querySelector('.g-q').textContent = 'Pergunta ' + Math.min(i + 1, qs.length) + '/' + qs.length;
-      box.querySelector('.g-pts').textContent = '⭐ ' + pts + ' pts';
-      box.querySelector('.g-st').textContent = '🔥 ' + streak;
+      box.querySelector('.g-q').textContent = (opts.mode === 'prova' ? 'Questão ' : 'Pergunta ') + Math.min(i + 1, qs.length) + '/' + qs.length;
+      if (opts.mode === 'prova') {
+        box.querySelector('.g-pts').textContent = ok + ' acerto' + (ok === 1 ? '' : 's');
+        box.querySelector('.g-st').style.display = 'none';
+      } else {
+        box.querySelector('.g-pts').textContent = '⭐ ' + pts + ' pts';
+        box.querySelector('.g-st').textContent = '🔥 ' + streak;
+      }
     }
     function show() {
       bar(); body.innerHTML = '';
@@ -313,7 +318,7 @@
           if (right) { ok++; streak++; best = Math.max(best, streak); var bonus = streak >= 3 ? 5 : 0; pts += 10 + bonus; fb.className = 'g-fb ok'; fb.textContent = '✔ Acertou! +' + (10 + bonus) + (bonus ? ' (bônus de sequência)' : '') + (q.why ? ' — ' + q.why : ''); }
           else { streak = 0; fb.className = 'g-fb no'; fb.textContent = '✘ Não foi dessa vez. ' + (q.why || ('Resposta: ' + q.opts[q.a])); }
           bar();
-          var nx = h('<button type="button" class="btn-next">' + (i + 1 < qs.length ? 'Próxima pergunta ›' : 'Ver resultado ›') + '</button>');
+          var nx = h('<button type="button" class="btn-next">' + (i + 1 < qs.length ? (opts.mode === 'prova' ? 'Próxima questão ›' : 'Próxima pergunta ›') : 'Ver resultado ›') + '</button>');
           nx.addEventListener('click', function () { i++; show(); });
           qe.appendChild(nx);
         });
@@ -323,12 +328,27 @@
     }
     function end() {
       var pc = Math.round(ok / qs.length * 100), stars = pc >= 90 ? 3 : pc >= 60 ? 2 : pc >= 30 ? 1 : 0;
-      var msg = pc >= 90 ? 'Excelente! Você dominou esta aula.' : pc >= 60 ? 'Muito bem! Revise o que errou e jogue de novo.' : 'Vale rever a aula com calma e tentar outra vez.';
-      var e = h('<div class="g-end"><div class="g-stars">' + '★★★'.slice(0, stars) + '<span>' + '★★★'.slice(0, 3 - stars) + '</span></div>' +
-        '<p class="g-score">' + ok + ' de ' + qs.length + ' certas · ' + pts + ' pontos</p><p>' + msg + ' Melhor sequência: ' + best + '.</p>' +
-        '<button type="button" class="btn-next">Jogar de novo ↻</button></div>');
-      try { var k = 'sm_sax_rec_' + (opts.id || 'q'); var rec = +localStorage.getItem(k) || 0; if (pts > rec) { localStorage.setItem(k, pts); e.insertBefore(h('<p class="g-rec">🏆 Novo recorde: ' + pts + ' pts!</p>'), e.lastChild); } else e.insertBefore(h('<p class="g-rec">Seu recorde: ' + rec + ' pts</p>'), e.lastChild); } catch (x) { }
-      e.querySelector('button').addEventListener('click', function () { qs = opts.shuffle === false ? qs : shuffle(qs); i = 0; pts = 0; ok = 0; streak = 0; best = 0; show(); });
+      var prova = opts.mode === 'prova', passMin = opts.pass != null ? opts.pass : 70, aprovado = pc >= passMin;
+      var msg, html, retry;
+      if (prova) {
+        msg = aprovado
+          ? 'Parabéns! Você atingiu a nota mínima de ' + passMin + '% e concluiu a prova do Básico 1.'
+          : 'Ainda não atingiu a nota mínima de ' + passMin + '%. Revise as aulas e tente de novo.';
+        html = '<div class="g-end"><p class="g-result ' + (aprovado ? 'ok' : 'no') + '">' + (aprovado ? '✅ Aprovado' : '❌ Não aprovado') + ' · ' + pc + '%</p>' +
+          '<p class="g-score">' + ok + ' de ' + qs.length + ' certas</p><p>' + msg + '</p>' +
+          '<button type="button" class="btn-next">Tentar de novo ↻</button></div>';
+        try { localStorage.setItem(opts.store || 'sm_sax_b1_prova', JSON.stringify({ ok: ok, total: qs.length, pc: pc, pass: aprovado ? 1 : 0, at: Date.now() })); } catch (x) { }
+      } else {
+        msg = pc >= 90 ? 'Excelente! Você dominou esta aula.' : pc >= 60 ? 'Muito bem! Revise o que errou e jogue de novo.' : 'Vale rever a aula com calma e tentar outra vez.';
+        html = '<div class="g-end"><div class="g-stars">' + '★★★'.slice(0, stars) + '<span>' + '★★★'.slice(0, 3 - stars) + '</span></div>' +
+          '<p class="g-score">' + ok + ' de ' + qs.length + ' certas · ' + pts + ' pontos</p><p>' + msg + ' Melhor sequência: ' + best + '.</p>' +
+          '<button type="button" class="btn-next">Jogar de novo ↻</button></div>';
+      }
+      var e = h(html);
+      if (!prova) {
+        try { var k = 'sm_sax_rec_' + (opts.id || 'q'); var rec = +localStorage.getItem(k) || 0; if (pts > rec) { localStorage.setItem(k, pts); e.insertBefore(h('<p class="g-rec">🏆 Novo recorde: ' + pts + ' pts!</p>'), e.lastChild); } else e.insertBefore(h('<p class="g-rec">Seu recorde: ' + rec + ' pts</p>'), e.lastChild); } catch (x) { }
+      }
+      e.querySelector('button').addEventListener('click', function () { qs = opts.shuffle === false ? opts.questions.slice() : shuffle(opts.questions.slice()); if (opts.max) qs = qs.slice(0, opts.max); i = 0; pts = 0; ok = 0; streak = 0; best = 0; show(); });
       body.appendChild(e);
     }
     show();
@@ -546,6 +566,15 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-aula]'), function (a) {
       var s = a.querySelector('.prog'); if (!s) return; var f = feita(+a.getAttribute('data-aula'));
       s.className = 'prog ' + (f ? 'done' : 'todo'); s.textContent = f ? '✓ Concluída' : '● Pendente';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-prova]'), function (a) {
+      var s = a.querySelector('.prog'); if (!s) return;
+      try {
+        var r = JSON.parse(localStorage.getItem(a.getAttribute('data-prova') || 'sm_sax_b1_prova') || 'null');
+        if (r && r.pass) { s.className = 'prog done'; s.textContent = '✓ Aprovado · ' + r.pc + '%'; }
+        else if (r) { s.className = 'prog todo'; s.textContent = '● ' + r.pc + '% · refazer'; }
+        else { s.className = 'prog todo'; s.textContent = '● Pendente'; }
+      } catch (x) { s.className = 'prog todo'; s.textContent = '● Pendente'; }
     });
   }
   /* botões simples: <button data-note="b4" data-dur="1.5"> */

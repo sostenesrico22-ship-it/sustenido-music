@@ -94,3 +94,7 @@
 .fx>div,.fg>div{min-width:0}
 .sax-score{max-width:100%;overflow:hidden}
 .fig-grid>*,.fingers>*,.grid>*{min-width:0}
+
+.g-result{display:inline-block;font-weight:800;font-size:1.05rem;border-radius:999px;padding:8px 16px;margin:0 0 8px}
+.g-result.ok{background:#E3F4E4;color:#1E5E22}
+.g-result.no{background:#FDE7E7;color:#8B1E1E}

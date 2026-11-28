@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sax Alto · Prova final do Básico 1 — Sustenido Music</title>
+<meta name="theme-color" content="#1F2A44">
+<link rel="icon" href="../../../assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/style.css">
+<link rel="stylesheet" href="../sax.css">
+<script src="../../../assets/js/site.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img src="../../../assets/img/logo.svg" alt="">
+      <span class="brand-text"><span class="brand-name" data-site="brand" data-split>Sustenido <span>Music</span></span><span class="brand-sub" data-site="tagline">Elevando seu conhecimento</span></span>
+    </a>
+    <a class="header-link" href="../index.html">‹ Aulas</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="lesson-title">
+    <span class="kicker">Sax alto · Básico 1 · Prova final</span>
+    <h1>Prova final do Básico 1</h1>
+    <p>16 questões sobre as 5 aulas · nota mínima 70% para aprovação.</p>
+  </div>
+
+  <section class="card">
+    <h2>Como funciona</h2>
+    <p>A prova mistura perguntas de marcar, identificação de <b>dedilhado</b> e de <b>nota na pauta</b>, <b>ritmo</b> e <b>audição</b>. Depois de cada resposta você vê o gabarito e uma explicação curta. No final aparece a nota: com <b>70% ou mais</b> (pelo menos 12 acertos) você é aprovado. Pode refazer quando quiser.</p>
+  </section>
+
+  <section class="card">
+    <h2>Comece a prova</h2>
+    <div id="prova"></div>
+  </section>
+
+  <nav class="lesson-nav" aria-label="Navegação entre aulas">
+    <a class="nav-prev" href="aula-05-ritmo-primeira-melodia.html"><small>‹ Aula anterior</small><b>5 · Ritmo e a primeira melodia</b></a>
+    <a class="nav-next" href="../index.html"><small>Lista ›</small><b>Voltar às aulas</b></a>
+  </nav>
+</main>
+
+<footer class="site-footer">© <span data-site="brand">Sustenido Music</span> · Prof. <span data-site="teacher">Sóstenes Silva</span> · Sax alto · Prova final</footer>
+<script src="../sax.js"></script>
+<script>
+SAX.quiz(document.getElementById('prova'), {
+  id: 'prova-b1',
+  mode: 'prova',
+  pass: 70,
+  store: 'sm_sax_b1_prova',
+  shuffle: false,
+  questions: [
+    { q: 'Qual peça vibra com o ar e faz o som começar?', opts: ['Palheta','Campana','Tudel','Correia'], a: 0, why: 'A palheta vibra contra a boquilha e é aí que o som nasce.' },
+    { q: 'O sax alto é um instrumento em…', opts: ['Mi♭','Dó','Si♭','Fá'], a: 0, why: 'Quando você toca um Dó no sax alto, no piano soa Mi♭.' },
+    { q: 'Como se chama o “pescoço” curvo que liga a boquilha ao corpo?', opts: ['Tudel','Campana','Curva','Sapatilha'], a: 0 },
+    { q: 'Que nota está na pauta?', staff: 'b4', opts: ['Si','Lá','Dó','Sol'], a: 0, keep: true, why: 'A 3ª linha é o Si.' },
+    { q: 'Que nota é este dedilhado?', finger: 'a4', opts: ['Si','Lá','Sol'], a: 1, keep: true, why: 'Indicador e médio da mão esquerda: Lá.' },
+    { q: 'Os dentes de cima ficam…', opts: ['apoiados em cima da boquilha','mordendo a palheta','longe da boquilha'], a: 0 },
+    { q: 'Para começar uma nota, a ponta da língua toca…', opts: ['a ponta da palheta','o céu da boca','os dentes de cima'], a: 0, why: 'Como quem fala “tu”.' },
+    { q: 'Ouça: esta nota é mais grave ou mais aguda que o Si?', audio: 'g4', opts: ['Mais grave','Mais aguda'], a: 0, keep: true, why: 'Era o Sol, mais grave que o Si.' },
+    { q: 'Qual músculo usamos para respirar e dar apoio ao som?', opts: ['Diafragma','Bíceps','Ombro','Pescoço'], a: 0 },
+    { q: 'Subir os ombros para respirar é…', opts: ['Errado','Certo'], a: 0, keep: true, why: 'Enche só a parte de cima dos pulmões e cria tensão.' },
+    { q: 'Que nota é este dedilhado?', finger: 'f4', opts: ['Fá','Mi','Ré','Sol'], a: 0, keep: true },
+    { q: 'Que nota é este dedilhado?', finger: 'e5', opts: ['Mi agudo','Mi grave','Fá agudo','Ré agudo'], a: 0, keep: true, why: 'Mesma posição do Mi grave, com a chave de oitava.' },
+    { q: 'A chave de oitava é apertada com…', opts: ['o polegar esquerdo','o polegar direito','o mindinho'], a: 0, why: 'A tecla retangular atrás, à esquerda. A nota soa uma oitava acima.' },
+    { q: 'Que nota está na pauta?', staff: 'c5', opts: ['Dó','Si','Ré','Lá'], a: 0, keep: true, why: 'O 3º espaço é o Dó.' },
+    { q: 'Quantos tempos vale a semibreve?', opts: ['4','2','1','3'], a: 0, keep: true, why: 'A semibreve é a bolinha vazada, sem haste, e vale 4 tempos. 1 semibreve = 2 mínimas = 4 semínimas.' },
+    { q: 'Num compasso 4/4, quantas mínimas cabem?', opts: ['2','4','1','3'], a: 0, keep: true, why: 'O 4/4 tem 4 tempos por compasso; cada mínima vale 2 tempos.' }
+  ]
+});
+</script>
+</body>
+</html>
